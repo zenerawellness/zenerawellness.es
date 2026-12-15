@@ -1,0 +1,175 @@
+/* Gift card section. Card images: swap the two lines below after the holidays
+   (navidad-blanco -> blanco-dorado). Paths are relative to this css file. */
+:root {
+  --gc-front: url("../images/giftcard/giftcard-navidad-front.webp");
+  --gc-back: url("../images/giftcard/giftcard-navidad-back.webp");
+  /* after the holidays:
+  --gc-front: url("../images/giftcard/giftcard-blanco-front.webp");
+  --gc-back: url("../images/giftcard/giftcard-blanco-back.webp"); */
+}
+
+.giftcard {
+  background: var(--paper);
+  border-block: 1px solid var(--line);
+}
+
+.gc-grid {
+  display: grid;
+  gap: clamp(2rem, 5vw, 3.5rem);
+  align-items: center;
+}
+
+.gc-visual {
+  position: relative;
+  width: min(100%, 30rem);
+  margin-inline: auto;
+  padding-bottom: 18%;
+}
+
+.gc-card {
+  aspect-ratio: 85.6 / 54;
+  background-size: cover;
+  background-position: center;
+  border-radius: 0.9rem;
+  box-shadow: 0 1.1rem 2.4rem rgba(22, 20, 18, 0.16), 0 0 0 1px rgba(22, 20, 18, 0.08);
+}
+
+.gc-card--front {
+  position: relative;
+  z-index: 2;
+  width: 88%;
+  background-image: var(--gc-front);
+}
+
+.gc-card--back {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+  width: 66%;
+  background-image: var(--gc-back);
+  transform: rotate(4deg);
+  transform-origin: bottom right;
+}
+
+.gc-copy h2 {
+  margin-bottom: 0.75rem;
+}
+
+.gc-note {
+  margin: 0.4rem 0 0;
+  color: var(--muted);
+  font-size: 0.98rem;
+}
+
+.gc-sub {
+  margin: 1.9rem 0 0.8rem;
+  color: var(--bronze);
+  font-family: var(--sans);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.gc-amounts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.6rem;
+}
+
+.gc-amount {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.6rem;
+  padding: 0.9rem 0.6rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: #fff;
+  text-align: center;
+}
+
+.gc-amount-value {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 2rem;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--ink);
+}
+
+.gc-amount .btn {
+  min-height: 2.7rem;
+  padding-inline: 0.6rem;
+  font-size: 0.92rem;
+}
+
+.gc-treatment {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.gc-select {
+  width: 100%;
+  min-height: 3.1rem;
+  padding: 0.7rem 2.4rem 0.7rem 1.1rem;
+  border: 1px solid rgba(22, 20, 18, 0.4);
+  border-radius: 999px;
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23161412' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 1.1rem center / 0.8rem;
+  color: var(--ink);
+  font: inherit;
+  font-size: 1rem;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.gc-select:focus-visible,
+.gc-treatment .btn:focus-visible,
+.gc-amount .btn:focus-visible {
+  outline: 2px solid var(--bronze);
+  outline-offset: 3px;
+}
+
+.gc-treatment .btn.is-disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+@media (min-width: 720px) {
+  .gc-treatment {
+    grid-template-columns: 1fr auto;
+  }
+}
+
+@media (min-width: 960px) {
+  .gc-grid {
+    grid-template-columns: 1.05fr 1fr;
+  }
+}
+
+@media (max-width: 380px) {
+  .gc-amount-value { font-size: 1.7rem; }
+}
+
+.gc-validity,
+.validity-note {
+  margin: 0.9rem 0 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.validity-note {
+  margin: 0.35rem 0 0;
+}
+
+.gc-validity,
+.validity-note {
+  margin: 0.9rem 0 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.validity-note {
+  margin: 0.35rem 0 0;
+}
