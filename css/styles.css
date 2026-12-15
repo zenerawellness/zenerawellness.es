@@ -1692,3 +1692,16 @@ html.nav-open {
     margin-bottom: 0.7rem;
   }
 }
+
+/* Phones and tablets: show the full square portrait (hair to hands) instead of
+   a short cropped band. Desktop (>= 960px) keeps its side-by-side hero. */
+@media (max-width: 959px) {
+  .hero-media img {
+    width: 100%;
+    height: auto;
+    max-height: none;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    object-position: center top;
+  }
+}
