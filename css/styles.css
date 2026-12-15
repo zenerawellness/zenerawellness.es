@@ -1722,6 +1722,22 @@ html.nav-open {
   .offer-hero-main {
     font-size: 1.15rem;
     line-height: 1.25;
-    white-space: nowrap;
   }
 }
+
+/* Discount code ZEN20 in the hero badge */
+.offer-code-wrap {
+  white-space: nowrap;
+}
+
+.offer-code {
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+/* Hero badge with code: tidy rounded box, centred text when it wraps */
+.offer-hero {
+  border-radius: 1rem;
+  text-align: center;
+}
+
