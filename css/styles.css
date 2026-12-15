@@ -1705,3 +1705,23 @@ html.nav-open {
     object-position: center top;
   }
 }
+
+/* Phones (up to 600px): the hero offer badge is one short line, shown as a
+   compact pill, so the heading and the booking button move up. Photo unchanged. */
+@media (max-width: 600px) {
+  .hero-copy .eyebrow {
+    margin-bottom: 0.55rem;
+  }
+
+  .offer-hero {
+    margin-bottom: 0.8rem;
+    padding: 0.35rem 0.9rem 0.4rem;
+    border-radius: 999px;
+  }
+
+  .offer-hero-main {
+    font-size: 1.15rem;
+    line-height: 1.25;
+    white-space: nowrap;
+  }
+}
