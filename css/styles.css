@@ -1741,3 +1741,22 @@ html.nav-open {
   text-align: center;
 }
 
+
+/* 120 min sessions: three prices per service */
+.prices:has(> .price:nth-child(3)) {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+
+@media (max-width: 379px) {
+  .prices:has(> .price:nth-child(3)) .price strong {
+    font-size: 1.7rem;
+  }
+}
+
+@media (min-width: 720px) {
+  .prices:has(> .price:nth-child(3)) {
+    grid-template-columns: repeat(3, auto);
+    gap: 1.5rem;
+  }
+}
