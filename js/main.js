@@ -27,10 +27,16 @@
     es: "Idioma: español",
     fr: "Langue : français"
   };
+  var whatsappText = {
+    en: "Hello! I'd love to book a home treatment with Zenera Wellness. Could you share your availability?",
+    es: "¡Hola! Me gustaría reservar un tratamiento a domicilio con Zenera Wellness. ¿Me podríais indicar disponibilidad?",
+    fr: "Bonjour ! J'aimerais réserver un soin à domicile avec Zenera Wellness. Pourriez-vous m'indiquer vos disponibilités ?"
+  };
+  var waLinks = Array.prototype.slice.call(document.querySelectorAll('a[href*="wa.me/34657359951"]'));
   var bookingText = {
-    en: { hello: "Hello Anyelin, I would like to book a session.", name: "Name", treatment: "Treatment", duration: "Duration", date: "Date", time: "Time", address: "Address", phone: "Phone", notes: "Notes" },
-    es: { hello: "Hola Anyelin, me gustaría reservar una sesión.", name: "Nombre", treatment: "Tratamiento", duration: "Duración", date: "Fecha", time: "Hora", address: "Dirección", phone: "Teléfono", notes: "Notas" },
-    fr: { hello: "Bonjour Anyelin, j’aimerais réserver une séance.", name: "Nom", treatment: "Soin", duration: "Durée", date: "Date", time: "Heure", address: "Adresse", phone: "Téléphone", notes: "Remarques" }
+    en: { hello: "Hello! I'd love to book a home treatment with Zenera Wellness.", name: "Name", treatment: "Treatment", duration: "Duration", date: "Date", time: "Time", address: "Address", phone: "Phone", notes: "Notes" },
+    es: { hello: "¡Hola! Me gustaría reservar un tratamiento a domicilio con Zenera Wellness.", name: "Nombre", treatment: "Tratamiento", duration: "Duración", date: "Fecha", time: "Hora", address: "Dirección", phone: "Teléfono", notes: "Notas" },
+    fr: { hello: "Bonjour ! J'aimerais réserver un soin à domicile avec Zenera Wellness.", name: "Nom", treatment: "Soin", duration: "Durée", date: "Date", time: "Heure", address: "Adresse", phone: "Téléphone", notes: "Remarques" }
   };
 
   function currentLang() {
@@ -72,6 +78,10 @@
       var expanded = nav.classList.contains("is-open");
       toggle.setAttribute("aria-label", menuLabel(code, expanded));
     }
+    var waHref = "https://wa.me/34657359951?text=" + encodeURIComponent(whatsappText[code]);
+    waLinks.forEach(function (link) {
+      link.setAttribute("href", waHref);
+    });
     document.title = titles[code];
     if (desc) desc.setAttribute("content", descriptions[code]);
     Array.prototype.forEach.call(document.querySelectorAll("[data-set-lang]"), function (btn) {
@@ -234,4 +244,23 @@
   } else {
     clips.forEach(armVideo);
   }
+
+  document.addEventListener("click", function (event) {
+    var link = event.target && event.target.closest ? event.target.closest("a[href]") : null;
+    if (!link || typeof window.gtag !== "function") return;
+    var href = link.getAttribute("href") || "";
+    if (href.indexOf("sumupbookings.com") !== -1) {
+      window.gtag("event", "conversion", {
+        send_to: "AW-16634587055/VEbCCLju39EdEK_P_vs9",
+        value: 1.0,
+        currency: "EUR"
+      });
+    } else if (href.indexOf("wa.me") !== -1) {
+      window.gtag("event", "conversion", {
+        send_to: "AW-16634587055/xzcFCLvu39EdEK_P_vs9",
+        value: 1.0,
+        currency: "EUR"
+      });
+    }
+  });
 })();
