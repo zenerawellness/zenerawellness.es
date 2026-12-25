@@ -32,7 +32,8 @@
     es: "¡Hola! Me gustaría reservar un tratamiento a domicilio con Zenera Wellness. ¿Me podríais indicar disponibilidad?",
     fr: "Bonjour ! J'aimerais réserver un soin à domicile avec Zenera Wellness. Pourriez-vous m'indiquer vos disponibilités ?"
   };
-  var waLinks = Array.prototype.slice.call(document.querySelectorAll('a[href*="wa.me/34657359951"]'));
+  var waLinks = Array.prototype.slice.call(document.querySelectorAll('a[href*="wa.me/34657359951"]:not([data-wa-service])'));
+  var waServiceLinks = Array.prototype.slice.call(document.querySelectorAll('a[data-wa-service]'));
   var bookingText = {
     en: { hello: "Hello! I'd love to book a home treatment with Zenera Wellness.", name: "Name", treatment: "Treatment", duration: "Duration", date: "Date", time: "Time", address: "Address", phone: "Phone", notes: "Notes" },
     es: { hello: "¡Hola! Me gustaría reservar un tratamiento a domicilio con Zenera Wellness.", name: "Nombre", treatment: "Tratamiento", duration: "Duración", date: "Fecha", time: "Hora", address: "Dirección", phone: "Teléfono", notes: "Notas" },
@@ -81,6 +82,10 @@
     var waHref = "https://wa.me/34657359951?text=" + encodeURIComponent(whatsappText[code]);
     waLinks.forEach(function (link) {
       link.setAttribute("href", waHref);
+    });
+    waServiceLinks.forEach(function (link) {
+      var msg = link.getAttribute("data-wa-" + code);
+      if (msg) link.setAttribute("href", "https://wa.me/34657359951?text=" + encodeURIComponent(msg));
     });
     document.title = titles[code];
     if (desc) desc.setAttribute("content", descriptions[code]);
