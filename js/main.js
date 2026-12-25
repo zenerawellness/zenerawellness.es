@@ -214,6 +214,10 @@
       var notes = (data.get("notes") || "").trim();
       if (phone) lines.push(t.phone + ": " + phone);
       if (notes) lines.push(t.notes + ": " + notes);
+      if (typeof window.fbq === "function") {
+        window.fbq("track", "Contact");
+        window.fbq("track", "Lead");
+      }
       var url = "https://wa.me/34657359951?text=" + encodeURIComponent(lines.join("\n"));
       window.open(url, "_blank", "noopener");
     });
@@ -247,20 +251,37 @@
 
   document.addEventListener("click", function (event) {
     var link = event.target && event.target.closest ? event.target.closest("a[href]") : null;
-    if (!link || typeof window.gtag !== "function") return;
+    if (!link) return;
     var href = link.getAttribute("href") || "";
     if (href.indexOf("sumupbookings.com") !== -1) {
-      window.gtag("event", "conversion", {
-        send_to: "AW-16634587055/VEbCCLju39EdEK_P_vs9",
-        value: 1.0,
-        currency: "EUR"
-      });
+      if (typeof window.gtag === "function") {
+        window.gtag("event", "conversion", {
+          send_to: "AW-16634587055/VEbCCLju39EdEK_P_vs9",
+          value: 1.0,
+          currency: "EUR"
+        });
+      }
+      if (typeof window.fbq === "function") {
+        window.fbq("track", "Schedule");
+        window.fbq("track", "Lead");
+      }
     } else if (href.indexOf("wa.me") !== -1) {
-      window.gtag("event", "conversion", {
-        send_to: "AW-16634587055/xzcFCLvu39EdEK_P_vs9",
-        value: 1.0,
-        currency: "EUR"
-      });
+      if (typeof window.gtag === "function") {
+        window.gtag("event", "conversion", {
+          send_to: "AW-16634587055/xzcFCLvu39EdEK_P_vs9",
+          value: 1.0,
+          currency: "EUR"
+        });
+      }
+      if (typeof window.fbq === "function") {
+        window.fbq("track", "Contact");
+        window.fbq("track", "Lead");
+      }
+    } else if (href.indexOf("buy.stripe.com") !== -1 || href.indexOf("pay.sumup.com") !== -1) {
+      if (typeof window.fbq === "function") {
+        window.fbq("track", "InitiateCheckout");
+        window.fbq("track", "Lead");
+      }
     }
   });
 })();
