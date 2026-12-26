@@ -254,6 +254,51 @@
     clips.forEach(armVideo);
   }
 
+  /* Floating contact buttons on phones/tablets: fade them out only while they
+     would touch the hero buttons (Book now / WhatsApp), so they never cover
+     them, and keep them available the rest of the time. */
+  var heroSection = document.querySelector(".hero");
+  var floatButtons = Array.prototype.slice.call(document.querySelectorAll(".float-call, .float-wa"));
+  if (heroSection && floatButtons.length) {
+    var heroButtons = Array.prototype.slice.call(heroSection.querySelectorAll(".hero-actions .btn"));
+    var GAP = 14;
+    var ticking = false;
+    var updateFloats = function () {
+      ticking = false;
+      var hide = false;
+      if (window.innerWidth < 960 && heroButtons.length) {
+        floatButtons.forEach(function (fb) {
+          /* Measure where the button sits when shown (fixed position). */
+          var f = fb.getBoundingClientRect();
+          var cs = window.getComputedStyle(fb);
+          if (!f.width) {
+            f = { left: parseFloat(cs.left) || 0, right: 0, top: 0, bottom: 0 };
+          }
+          heroButtons.forEach(function (hb) {
+            var b = hb.getBoundingClientRect();
+            var overlapX = b.left < f.right + GAP && b.right > f.left - GAP;
+            var overlapY = b.top < f.bottom + GAP && b.bottom > f.top - GAP;
+            if (overlapX && overlapY) hide = true;
+          });
+        });
+      }
+      root.classList.toggle("hero-cta-near", hide);
+    };
+    var requestUpdate = function () {
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(updateFloats);
+    };
+    window.addEventListener("scroll", requestUpdate, { passive: true });
+    window.addEventListener("resize", requestUpdate);
+    window.addEventListener("load", requestUpdate);
+    Array.prototype.forEach.call(document.querySelectorAll("[data-set-lang]"), function (btn) {
+      btn.addEventListener("click", function () { window.setTimeout(updateFloats, 0); });
+    });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(updateFloats);
+    updateFloats();
+  }
+
   document.addEventListener("click", function (event) {
     var link = event.target && event.target.closest ? event.target.closest("a[href]") : null;
     if (!link) return;

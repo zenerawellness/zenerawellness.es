@@ -1760,3 +1760,58 @@ html.nav-open {
     gap: 1.5rem;
   }
 }
+
+
+/* Hero WhatsApp button (26 Dec 2026): refined gold outline next to "Book now" */
+.hero-wa {
+  background: rgba(255, 252, 248, 0.55);
+  color: var(--ink);
+  border-color: var(--gold);
+  white-space: nowrap;
+  transition: background 160ms ease, border-color 160ms ease;
+}
+
+.hero-wa svg {
+  color: var(--bronze);
+}
+
+.hero-wa:hover,
+.hero-wa:focus-visible {
+  background: rgba(196, 163, 106, 0.18);
+  border-color: var(--bronze);
+}
+
+.hero-actions .btn-ink,
+.hero-actions .hero-wa {
+  white-space: nowrap;
+}
+
+@media (max-width: 420px) {
+  .hero-actions {
+    gap: 0.75rem 0.6rem;
+  }
+
+  .hero-actions .btn-ink,
+  .hero-actions .hero-wa {
+    padding-left: 1.05rem;
+    padding-right: 1.05rem;
+    font-size: 0.95rem;
+  }
+}
+
+/* Phones and tablets: fade out the floating call / WhatsApp buttons while they
+   would touch the hero buttons (class set by js/main.js), so they never cover
+   them. Otherwise they stay visible. */
+@media (max-width: 959px) {
+  .float-wa,
+  .float-call {
+    transition: opacity 240ms ease, visibility 240ms ease;
+  }
+
+  html.hero-cta-near .float-wa,
+  html.hero-cta-near .float-call {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
