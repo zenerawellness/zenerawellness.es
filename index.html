@@ -53,10 +53,11 @@
   <link rel="apple-touch-icon" href="images/apple-touch.png">
   <link rel="preload" href="fonts/cormorant-garamond-500.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/outfit-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="images/portrait-720.webp" as="image" type="image/webp" media="(max-width: 959px)">
-  <link rel="preload" href="images/portrait-1254.webp" as="image" type="image/webp" media="(min-width: 960px)">
+  <link rel="preload" href="images/hero-villa-tall-720.webp" as="image" type="image/webp" media="(max-width: 759px)">
+  <link rel="preload" href="images/hero-villa-1920.webp" as="image" type="image/webp" media="(min-width: 760px)">
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/giftcard-section.css">
+  <link rel="stylesheet" href="css/hero-option-b.css">
   <script>
     try {
       var savedLang = localStorage.getItem("zenera-lang");
@@ -181,27 +182,26 @@
   </header>
 
   <main id="content">
-    <section class="hero" id="top">
-      <div class="hero-media">
+    <section class="hero zh zh-b" id="top">
+      <div class="zh-media">
         <picture>
-          <source type="image/webp" srcset="images/portrait-720.webp 720w, images/portrait-1254.webp 1254w" sizes="(min-width: 960px) 46vw, 100vw">
-          <img src="images/portrait-1254.jpg" srcset="images/portrait-720.jpg 720w, images/portrait-1254.jpg 1254w" sizes="(min-width: 960px) 46vw, 100vw" width="1254" height="1254" alt="Anyelin, osteopath and sports massage specialist at Zenera." data-es-alt="Anyelin, osteópata y especialista en masaje deportivo en Zenera." data-fr-alt="Anyelin, ostéopathe et spécialiste du massage sportif chez Zenera." fetchpriority="high" decoding="async">
+          <source type="image/webp" media="(max-width: 759px)" srcset="images/hero-villa-tall-720.webp">
+          <source type="image/jpeg" media="(max-width: 759px)" srcset="images/hero-villa-tall-720.jpg">
+          <source type="image/webp" srcset="images/hero-villa-1080.webp 1080w, images/hero-villa-1920.webp 1920w" sizes="100vw">
+          <img src="images/hero-villa-1920.jpg" srcset="images/hero-villa-1080.jpg 1080w, images/hero-villa-1920.jpg 1920w" sizes="100vw" width="1920" height="1080" alt="Massage table prepared with linen, oil and a candle in a bright villa room overlooking the sea." data-es-alt="Camilla preparada con lino, aceite y una vela en una villa luminosa con vistas al mar." data-fr-alt="Table de massage préparée avec du lin, de l’huile et une bougie dans une villa lumineuse face à la mer." fetchpriority="high" decoding="async">
         </picture>
       </div>
-      <div class="hero-copy">
-        <div class="hero-copy-inner">
-          <p class="eyebrow" data-es="En casa, en una villa, en un hotel o en un yate" data-fr="Chez vous, dans une villa, un hôtel ou un yacht">At your home, villa, hotel or yacht</p>
-          <div class="offer-hero">
-            <p class="offer-hero-main"><span data-es="20 % off en tu primera sesión" data-fr="-20 % sur votre première séance">20% off your first session</span> <span class="offer-code-wrap">· <span data-es="Código" data-fr="Code">Code</span> <strong class="offer-code">ZEN20</strong></span></p>
+      <div class="zh-copy">
+        <div class="zh-inner">
+          <p class="eyebrow zh-eyebrow" data-es="Experiencias privadas de bienestar" data-fr="Expériences privées de bien-être">Private wellness experiences</p>
+          <h1 class="zh-title" data-es="El lujo del bienestar, en la comodidad de tu hogar." data-fr="Le luxe du bien-⁠être, dans le confort de votre foyer.">The luxury of wellness, in the comfort of your home.</h1>
+          <p class="zh-lede" data-es="Masaje y osteopatía de lujo a domicilio, en tu villa, hotel o yate, en Marbella y la Costa del Sol." data-fr="Massage et ostéopathie de luxe à domicile, dans votre villa, hôtel ou yacht, à Marbella et sur la Costa del Sol.">Luxury massage &amp; osteopathy at your home, villa, hotel or yacht in Marbella and the Costa del Sol.</p>
+          <p class="zh-offer"><span data-es="20 % off en tu primera sesión" data-fr="-20 % sur votre première séance">20% off your first session</span> <span class="offer-code-wrap">· <span data-es="Código" data-fr="Code">Code</span> <strong class="offer-code">ZEN20</strong></span></p>
+          <div class="hero-actions zh-actions">
+            <a class="btn zh-book" href="https://www.sumupbookings.com/zenera-wellness-spa-home" target="_blank" rel="noopener" data-es="Reservar ahora" data-fr="Réserver maintenant">Book now</a>
+            <a class="btn hero-wa zh-wa" href="https://wa.me/34657359951?text=Hello!%20I'd%20love%20to%20book%20a%20home%20treatment%20with%20Zenera%20Wellness.%20Could%20you%20share%20your%20availability%3F" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.5 3.5A11 11 0 0 0 2.1 17.2L1 23l5.9-1.1A11 11 0 0 0 12 23a11 11 0 0 0 8.5-19.5zM12 21a9 9 0 0 1-4.6-1.3l-.3-.2-3.5.7.7-3.4-.2-.3A9 9 0 1 1 12 21zm5-6.7c-.3-.1-1.6-.8-1.8-.9s-.4-.1-.6.2-.7.9-.8 1-.3.2-.6.1a7.4 7.4 0 0 1-2.2-1.4 8.2 8.2 0 0 1-1.5-1.9c-.2-.3 0-.4.1-.6l.4-.5.2-.3a.5.5 0 0 0 0-.5c0-.1-.6-1.5-.8-2s-.4-.5-.6-.5h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.8 11.8 0 0 0 4.6 4.1c.6.3 1.1.4 1.5.5a3.6 3.6 0 0 0 1.7.1 2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.6-.3z"/></svg><span data-es="Escribir por WhatsApp" data-fr="Écrire sur WhatsApp">Message on WhatsApp</span></a>
           </div>
-          <h1 data-es="Masaje y osteopatía de lujo a domicilio en Marbella" data-fr="Massage et ostéopathie de luxe à domicile à Marbella">Luxury massage &amp; osteopathy at your door in Marbella</h1>
-          <p class="lede" data-es="Anyelin va hasta donde estés, con la camilla, los aceites y las toallas." data-fr="Anyelin vient jusqu’à vous, avec la table, les huiles et les serviettes.">Anyelin brings the treatment to you, with the table, oils and towels.</p>
-          <div class="hero-actions">
-            <a class="btn btn-ink" href="https://www.sumupbookings.com/zenera-wellness-spa-home" target="_blank" rel="noopener" data-es="Reservar ahora" data-fr="Réserver maintenant">Book now</a>
-            <a class="btn hero-wa" href="https://wa.me/34657359951?text=Hello!%20I'd%20love%20to%20book%20a%20home%20treatment%20with%20Zenera%20Wellness.%20Could%20you%20share%20your%20availability%3F" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.5 3.5A11 11 0 0 0 2.1 17.2L1 23l5.9-1.1A11 11 0 0 0 12 23a11 11 0 0 0 8.5-19.5zM12 21a9 9 0 0 1-4.6-1.3l-.3-.2-3.5.7.7-3.4-.2-.3A9 9 0 1 1 12 21zm5-6.7c-.3-.1-1.6-.8-1.8-.9s-.4-.1-.6.2-.7.9-.8 1-.3.2-.6.1a7.4 7.4 0 0 1-2.2-1.4 8.2 8.2 0 0 1-1.5-1.9c-.2-.3 0-.4.1-.6l.4-.5.2-.3a.5.5 0 0 0 0-.5c0-.1-.6-1.5-.8-2s-.4-.5-.6-.5h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.8 11.8 0 0 0 4.6 4.1c.6.3 1.1.4 1.5.5a3.6 3.6 0 0 0 1.7.1 2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.6-.3z"/></svg><span data-es="Escribir por WhatsApp" data-fr="Écrire sur WhatsApp">Message on WhatsApp</span></a>
-            <p class="book-avail" data-es="Elige día y hora según mi disponibilidad" data-fr="Choisissez le jour et l’heure qui vous conviennent">Choose a day and time that suits you</p>
-            <p class="hours-note" data-es="Todos los días, de 09:00 a 23:30" data-fr="Tous les jours, de 09:00 à 23:30">Every day, 09:00–23:30</p>
-          </div>
+          <p class="zh-hours" data-es="Todos los días, de 09:00 a 23:30" data-fr="Tous les jours, de 09:00 à 23:30">Every day, 09:00–23:30</p>
         </div>
       </div>
     </section>

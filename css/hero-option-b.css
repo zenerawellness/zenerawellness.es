@@ -1,0 +1,105 @@
+/* Hero preview option — shared rules (loaded after styles.css) */
+.zh {
+  --choc: #3a2a1f;
+  --choc-deep: #241912;
+  --sand: #d9c8ab;
+  --marfil: #f6f1e8;
+  position: relative;
+  grid-template-columns: none;
+  overflow: hidden;
+}
+.zh-media picture,
+.zh-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.zh-media img {
+  object-fit: cover;
+  max-height: none;
+  aspect-ratio: auto;
+}
+.zh-inner { position: relative; }
+.zh .zh-eyebrow {
+  margin: 0 0 0.85rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.22em;
+}
+.zh .zh-title {
+  margin: 0 0 1rem;
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(2.3rem, 9.4vw, 4.4rem);
+  line-height: 1.04;
+  letter-spacing: -0.005em;
+  text-wrap: balance;
+}
+.zh .zh-lede {
+  margin: 0 0 1.15rem;
+  max-width: 33rem;
+  font-size: 1.02rem;
+  line-height: 1.55;
+}
+.zh .zh-offer {
+  display: inline-block;
+  margin: 0 0 1.35rem;
+  padding: 0.38rem 1rem 0.42rem;
+  border-radius: 999px;
+  font-family: var(--serif);
+  font-size: 1.1rem;
+  line-height: 1.25;
+}
+.zh .zh-actions { gap: 0.6rem; }
+.zh .zh-actions .btn { min-height: 3rem; padding: 0.75rem 1.05rem; font-size: 0.94rem; }
+@media (min-width: 760px) { .zh .zh-actions .btn { padding: 0.75rem 1.3rem; font-size: 0.98rem; } }
+.zh .zh-hours {
+  margin: 0.95rem 0 0;
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+}
+@media (max-width: 370px) {
+  .zh .zh-actions .btn { padding: 0.7rem 0.85rem; font-size: 0.88rem; }
+}
+
+/* ---------- Option B: sunlit villa ambience, full-bleed, chocolate text on soft ivory light ---------- */
+.zh-b {
+  display: block;
+  min-height: calc(100svh - var(--header));
+  background: var(--marfil);
+  color: var(--choc);
+}
+.zh-b .zh-media { position: absolute; inset: 0; }
+.zh-b .zh-media img { object-position: center bottom; }
+.zh-b .zh-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(246,241,232,0.96) 0%, rgba(246,241,232,0.9) 42%, rgba(246,241,232,0.35) 60%, rgba(246,241,232,0) 72%);
+}
+.zh-b .zh-copy { position: relative; padding: 2.1rem 1.3rem 2rem; text-align: center; }
+.zh-b .zh-inner { max-width: 34rem; margin: 0 auto; }
+.zh-b .zh-lede { margin-left: auto; margin-right: auto; }
+.zh-b .zh-actions { justify-content: center; }
+.zh-b .zh-eyebrow { color: var(--bronze); }
+.zh-b .zh-title { color: var(--choc-deep); }
+.zh-b .zh-lede { color: #4a3b2f; }
+.zh-b .zh-offer { color: var(--choc); border: 1px solid rgba(122,90,42,0.45); background: rgba(255,252,248,0.6); }
+.zh-b .zh-book { background: var(--choc); color: var(--marfil); }
+.zh-b .zh-book:hover { background: var(--choc-deep); }
+.zh-b .zh-wa { background: rgba(255,252,248,0.7); color: var(--choc); border: 1px solid rgba(58,42,31,0.4); }
+.zh-b .zh-hours { color: #6b5a4a; }
+@media (min-width: 760px) {
+  .zh-b { display: flex; align-items: center; }
+  .zh-b .zh-media img { object-position: center center; }
+  .zh-b .zh-media::after { background: linear-gradient(90deg, rgba(246,241,232,0.92) 0%, rgba(246,241,232,0.78) 30%, rgba(246,241,232,0.15) 50%, rgba(246,241,232,0) 60%); }
+  .zh-b .zh-copy { padding: 3rem 0 3rem 7vw; text-align: left; width: 58%; }
+  .zh-b .zh-inner { max-width: 36rem; }
+  .zh-b .zh-inner { margin: 0; }
+  .zh-b .zh-lede { margin-left: 0; }
+  .zh-b .zh-actions { justify-content: flex-start; }
+  .zh-b .zh-title { font-size: clamp(3rem, 4.3vw, 4.4rem); }
+}
+
+@media (max-width: 480px) {
+  .zh .zh-offer { font-size: 1rem; padding: 0.34rem 0.85rem 0.38rem; }
+}
